@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atone for Your Carbonara Crimes — €1 for an Indulgence</title>
+<meta name="description" content="You did something to the carbonara. Buy your indulgence. €1 to a real Italian. A comedy project — for entertainment purposes only." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #160d08;          /* dim chapel near-black */
+    --oxblood: #3a0d12;      /* liturgical deep red */
+    --oxblood-deep: #240608;
+    --vellum: #e9dcbf;       /* aged parchment */
+    --vellum-shade: #d8c79f;
+    --gold: #c8a64b;
+    --gold-bright: #e2c878;
+    --sangue: #8b1a1a;       /* rubric red */
+    --ash: #6f5f49;          /* muted secondary */
+    --ink-on-vellum: #2a1c10;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      radial-gradient(120% 80% at 50% -10%, var(--oxblood) 0%, var(--oxblood-deep) 45%, var(--ink) 100%) fixed;
+    color: var(--vellum);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.18rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* ornamental rule */
+  .rule {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin: 0 auto;
+    color: var(--gold); opacity: .85;
+  }
+  .rule::before, .rule::after {
+    content: ""; height: 1px; flex: 1; max-width: 160px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .rule::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .rule span { font-size: 1.1rem; letter-spacing: .3em; }
+
+  /* ---------- HERO / CERTIFICATE ---------- */
+  .hero { padding: 72px 0 40px; text-align: center; position: relative; }
+
+  .seal-mark {
+    width: 132px; height: 132px; margin: 0 auto 30px;
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,.5));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .seal-mark { animation: breathe 6s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.03) rotate(-1deg); } }
+  }
+
+  .kicker {
+    font-family: "Cinzel", serif; font-weight: 600;
+    letter-spacing: .42em; text-transform: uppercase;
+    font-size: .72rem; color: var(--gold-bright);
+    margin-bottom: 26px; padding-left: .42em;
+  }
+
+  h1 {
+    font-family: "Cinzel", serif; font-weight: 800;
+    font-size: clamp(2.3rem, 7vw, 4.1rem);
+    line-height: 1.04; letter-spacing: .01em;
+    color: var(--vellum);
+    text-shadow: 0 2px 0 rgba(0,0,0,.35);
+  }
+  h1 .small { display: block; font-size: .42em; font-weight: 600; letter-spacing: .12em; color: var(--gold); margin-top: 18px; }
+
+  .latin {
+    font-family: "Cinzel", serif; letter-spacing: .28em;
+    font-size: .82rem; color: var(--gold); opacity: .8;
+    text-transform: uppercase; margin: 28px 0 8px;
+  }
+
+  /* ---------- PARCHMENT PANELS ---------- */
+  .scroll {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%),
+      var(--vellum);
+    color: var(--ink-on-vellum);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 6px var(--oxblood-deep),
+      0 0 0 7px var(--gold),
+      0 24px 60px rgba(0,0,0,.55);
+    padding: 52px 44px;
+    margin: 46px 0;
+    position: relative;
+  }
+  .scroll::before {
+    content: ""; position: absolute; inset: 12px;
+    border: 1px solid rgba(139,26,26,.28); border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .scroll p { margin: 0 0 18px; }
+  .scroll p:last-child { margin-bottom: 0; }
+  .scroll .lead { font-size: 1.32rem; }
+
+  /* illuminated drop cap */
+  .dropcap::first-letter {
+    font-family: "UnifrakturCook", "Cinzel", serif;
+    font-size: 3.6em; line-height: .72; float: left;
+    padding: 8px 12px 0 0; color: var(--sangue);
+  }
+
+  .sectiontitle {
+    font-family: "Cinzel", serif; font-weight: 800;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    text-align: center; color: var(--ink-on-vellum);
+    letter-spacing: .04em; margin-bottom: 6px;
+  }
+  .sectionsub {
+    text-align: center; font-style: italic; color: var(--ash);
+    margin-bottom: 34px; font-size: 1.02rem;
+  }
+
+  /* litany of sins */
+  .litany { list-style: none; }
+  .litany li {
+    display: flex; gap: 16px; align-items: baseline;
+    padding: 14px 0; border-bottom: 1px dotted rgba(111,95,73,.4);
+    font-size: 1.15rem;
+  }
+  .litany li:last-child { border-bottom: none; }
+  .litany .mark {
+    font-family: "Cinzel", serif; color: var(--sangue);
+    font-weight: 600; font-size: .95rem; flex: none; width: 1.4em;
+  }
+  .litany .gloss { display: block; font-style: italic; color: var(--ash); font-size: .92rem; }
+
+  /* ---------- INDULGENCE / CTA ---------- */
+  .price {
+    font-family: "Cinzel", serif; font-weight: 800;
+    font-size: clamp(3rem, 12vw, 5rem); color: var(--sangue);
+    text-align: center; line-height: 1; margin: 6px 0 4px;
+  }
+  .price small { font-size: .26em; vertical-align: super; }
+  .price-label {
+    text-align: center; font-family: "Cinzel", serif;
+    letter-spacing: .3em; text-transform: uppercase;
+    font-size: .72rem; color: var(--ash); margin-bottom: 28px;
+  }
+
+  .cta {
+    display: block; width: 100%; text-align: center;
+    background: linear-gradient(180deg, var(--sangue), #6e1414);
+    color: var(--vellum); text-decoration: none;
+    font-family: "Cinzel", serif; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    font-size: 1.05rem; padding: 20px 24px; border-radius: 3px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 6px 0 var(--oxblood-deep), 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .cta:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 8px 0 var(--oxblood-deep), 0 14px 30px rgba(0,0,0,.4); }
+  .cta:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--oxblood-deep); }
+  .cta:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+
+  .deadline {
+    text-align: center; margin-top: 22px;
+    font-style: italic; color: var(--ash); font-size: 1.02rem;
+  }
+  .deadline strong { color: var(--sangue); font-style: normal; }
+
+  /* ---------- CONFESSIONAL ---------- */
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-family: "Cinzel", serif;
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ash); margin-bottom: 7px;
+  }
+  .field input, .field textarea {
+    width: 100%; font-family: "EB Garamond", serif; font-size: 1.1rem;
+    color: var(--ink-on-vellum);
+    background: rgba(255,255,255,.45);
+    border: 1px solid var(--vellum-shade);
+    border-bottom: 2px solid var(--ash);
+    border-radius: 2px; padding: 12px 14px; resize: vertical;
+  }
+  .field textarea { min-height: 96px; }
+  .field input:focus, .field textarea:focus {
+    outline: none; border-color: var(--sangue);
+    background: rgba(255,255,255,.7);
+  }
+  .confess-btn {
+    font-family: "Cinzel", serif; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    background: var(--ink-on-vellum); color: var(--vellum);
+    border: none; border-radius: 3px; padding: 14px 30px;
+    font-size: .95rem; cursor: pointer; transition: filter .12s ease;
+  }
+  .confess-btn:hover { filter: brightness(1.25); }
+  .confess-btn:focus-visible { outline: 3px solid var(--sangue); outline-offset: 2px; }
+
+  .register { margin-top: 40px; }
+  .register-head {
+    font-family: "Cinzel", serif; letter-spacing: .2em;
+    text-transform: uppercase; font-size: .72rem; color: var(--ash);
+    text-align: center; margin-bottom: 22px;
+  }
+  .confession {
+    border-left: 3px solid var(--sangue);
+    padding: 4px 0 4px 18px; margin-bottom: 22px;
+  }
+  .confession .text { font-style: italic; font-size: 1.12rem; }
+  .confession .by {
+    display: block; margin-top: 6px;
+    font-family: "Cinzel", serif; font-size: .72rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--ash);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer { padding: 30px 0 70px; text-align: center; }
+  .disclaimer {
+    font-size: .82rem; line-height: 1.55; color: rgba(233,220,191,.55);
+    max-width: 620px; margin: 26px auto 0; font-style: italic;
+  }
+
+  @media (max-width: 560px) {
+    .scroll { padding: 38px 24px; }
+    body { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero wrap">
+    <!-- Signature element: the indulgence seal -->
+    <svg class="seal-mark" viewBox="0 0 200 200" role="img" aria-label="Seal of the Carbonara Indulgence">
+      <circle cx="100" cy="100" r="96" fill="#240608" stroke="#c8a64b" stroke-width="3"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#c8a64b" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="58" fill="#8b1a1a" stroke="#c8a64b" stroke-width="1.5"/>
+      <defs><path id="seal-top" d="M 100 100 m -78 0 a 78 78 0 1 1 156 0" /></defs>
+      <text fill="#e2c878" font-family="Cinzel, serif" font-size="15" letter-spacing="3.5" font-weight="600">
+        <textPath href="#seal-top" startOffset="50%" text-anchor="middle">★ INDVLGENTIA · CARBONARÆ ★</textPath>
+      </text>
+      <text x="100" y="92" text-anchor="middle" fill="#e9dcbf" font-family="UnifrakturCook, serif" font-size="40">€1</text>
+      <text x="100" y="120" text-anchor="middle" fill="#e2c878" font-family="Cinzel, serif" font-size="9" letter-spacing="2">REMISSIO PLENA</text>
+    </svg>
+
+    <p class="kicker">An Indulgence in the Old Manner</p>
+    <h1>Atone for Your<br>Carbonara Crimes
+      <span class="small">One (1) Euro · Granted by a Real Italian</span>
+    </h1>
+    <p class="latin">Indvlgentia Plenaria · De Criminibvs Carbonaræ</p>
+    <div class="rule"><span>✦</span></div>
+  </header>
+
+  <!-- ============ CONFESSION OF GUILT ============ -->
+  <main>
+  <section class="wrap">
+    <div class="scroll">
+      <p class="lead dropcap">You did something to the carbonara. We both know it.</p>
+      <p>Cream. Chicken. Peas. Perhaps — God forgive you — you called it <em>Alfredo</em>. Somewhere in Italy a grandmother felt a sudden pain in her chest and did not know why.</p>
+      <p>That was you.</p>
+      <p>There is one path to redemption. Send <strong>€1 to a real Italian</strong> — not for charity, for it is Italy and they are fine, but for <strong>penance</strong>. One euro to say, spiritually, <em>I am sorry</em>.</p>
+    </div>
+  </section>
+
+  <!-- ============ EXAMINATION OF CONSCIENCE ============ -->
+  <section class="wrap">
+    <div class="scroll">
+      <h2 class="sectiontitle">An Examination of Conscience</h2>
+      <p class="sectionsub">Search your soul. You have committed at least one.</p>
+      <ol class="litany">
+        <li><span class="mark">I.</span><span>Cream, poured where no cream belongs.<span class="gloss">The first and gravest of crimes.</span></span></li>
+        <li><span class="mark">II.</span><span>Chicken, laid upon the pasta.</span></li>
+        <li><span class="mark">III.</span><span>Peas.<span class="gloss">There is no excuse. There has never been an excuse.</span></span></li>
+        <li><span class="mark">IV.</span><span>Bacon, mistaken for guanciale.</span></li>
+        <li><span class="mark">V.</span><span>Pre-grated parmesan, shaken from a green tube.</span></li>
+        <li><span class="mark">VI.</span><span>The word "Alfredo," spoken aloud near the dish.</span></li>
+        <li><span class="mark">VII.</span><span>Garlic, in quantities visible from space.</span></li>
+        <li><span class="mark">VIII.</span><span>The spaghetti, snapped in two before the pot.<span class="gloss">A grandmother somewhere has stopped speaking to you.</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ THE INDULGENCE / PAYMENT ============ -->
+  <section class="wrap" id="indulgence">
+    <div class="scroll">
+      <h2 class="sectiontitle">Purchase Your Indulgence</h2>
+      <p class="sectionsub">As is the custom.</p>
+      <p>A plenary indulgence remits the full penalty of your culinary sin. The fee is one euro, payable below. The money passes to one (1) actual Italian, who absolves you on behalf of the nation and, where reachable, a grandmother in Abruzzo.</p>
+      <div class="price"><small>€</small>1</div>
+      <p class="price-label">per soul · per sin · non-refundable</p>
+
+      <a class="cta" href="https://www.paypal.com/pool/9qk9LczL5K?sr=accr" target="_blank" rel="noopener">Pay €1 · Receive Absolution →</a>
+
+      <p class="deadline">This offer expires upon the birth of our Lord — at the stroke of <strong>Christmas Eve, the 24th of December</strong>. No late penitents.</p>
+    </div>
+  </section>
+
+  <!-- ============ THE CONFESSIONAL WALL ============ -->
+  <section class="wrap" id="confess">
+    <div class="scroll">
+      <h2 class="sectiontitle">The Confessional</h2>
+      <p class="sectionsub">Kneel and confess. Your sin is recorded in the parish register, for all to witness.</p>
+
+      <div class="field">
+        <label for="penitent">Sinner's name <span style="text-transform:none;letter-spacing:0;font-style:italic;">(or remain anonymous)</span></label>
+        <input id="penitent" type="text" maxlength="40" placeholder="e.g. Brad, Ohio" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="sin">Confess your crime against the carbonara</label>
+        <textarea id="sin" maxlength="280" placeholder="I added the cream. I called it traditional. I have known no peace since."></textarea>
+      </div>
+      <button class="confess-btn" id="confessBtn" type="button">Confess</button>
+
+      <div class="register">
+        <p class="register-head">— The Parish Register —</p>
+        <div id="wall" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ============ FOOTER / DISCLAIMER ============ -->
+  <footer class="wrap">
+    <div class="rule"><span>✦</span></div>
+    <p class="disclaimer">
+      This is a comedy project, not a charity and not a real religious service. Your €1 is a voluntary gift to a private individual — an actual Italian — in exchange for nothing but a laugh. No goods, services, or actual absolution are provided. No refunds. Not tax-deductible. Must be 18+. For entertainment purposes only. Please don't send money you'd miss — it's a joke; treat it like one.
+    </p>
+  </footer>
+
+<script>
+  // ----- Confession wall -----
+  // NOTE: this stores confessions in the visitor's OWN browser (localStorage).
+  // It works instantly with no server, but each visitor sees only the seeded
+  // confessions plus their own. To make the wall SHARED across all visitors,
+  // replace loadWall()/saveConfession() with calls to a tiny backend
+  // (e.g. Firebase, Supabase, or a Google Apps Script endpoint). The two
+  // functions are the only swap points.
+  const STORAGE_KEY = "carbonara_confessions_v1";
+
+  const seeded = [
+    { name: "Maria, OH", text: "I put heavy cream in it and called it traditional. I have known no peace since." },
+    { name: "Anonymous", text: "Chicken. And peas. In the same dish. Forgive me, I knew not what I did." },
+    { name: "Brad, TX", text: "I used pre-cooked bacon bits from a bag. Bless me, nonna, for I have sinned." },
+    { name: "Anonymous", text: "I asked the waiter for a 'chicken alfredo carbonara.' He went very quiet." }
+  ];
+
+  function loadWall() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return [...saved, ...seeded];
+    } catch { return seeded; }
+  }
+  function saveConfession(entry) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      saved.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 50)));
+    } catch { /* ignore */ }
+  }
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+  function render() {
+    const wall = document.getElementById("wall");
+    wall.innerHTML = loadWall().map(c => `
+      <div class="confession">
+        <span class="text">“${esc(c.text)}”</span>
+        <span class="by">— ${esc(c.name || "Anonymous")}</span>
+      </div>`).join("");
+  }
+
+  document.getElementById("confessBtn").addEventListener("click", () => {
+    const nameEl = document.getElementById("penitent");
+    const sinEl = document.getElementById("sin");
+    const text = sinEl.value.trim();
+    if (!text) { sinEl.focus(); return; }
+    saveConfession({ name: nameEl.value.trim() || "Anonymous", text });
+    nameEl.value = ""; sinEl.value = "";
+    render();
+    document.getElementById("wall").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  render();
+</script>
+</body>
+</html>
